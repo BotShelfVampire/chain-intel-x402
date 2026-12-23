@@ -9,16 +9,26 @@
 - x402 Manifest: https://chain-intel-x402.netlify.app/.well-known/x402.json
 
 ## Paid Endpoints
-- GET /v1/balance ($0.005): Native + USDC/USDT balances for any wallet on ethereum, base, bnb, solana, tron, or bitcoin ($0.005 USDC on Solana/Base)
-- GET /v1/portfolio ($0.01): Auto-detect address format and return multi-chain wallet balances with live USD valuation ($0.01 USDC on Solana/Base)
-- GET /v1/tx ($0.005): Live EVM transaction status, method selector decode, gas fee, and ERC-20 transfer logs on ethereum, base, or bnb ($0.005 USDC)
-- GET /api/v1/solana/token-authority ($0.005): Solana SPL & Token-2022 mint/freeze authority, supply, extensions, and rug-risk flags ($0.005 USDC on Solana/Base)
-- GET /api/v1/solana/priority-fee ($0.002): Live Solana priority-fee percentiles (p25/p50/p75/p90) and low/medium/high compute unit fee recommendations ($0.002 USDC)
-- GET /api/v1/x402/preflight ($0.003): Pre-payment x402 endpoint compliance inspector: probes HTTPS URL for 402 header, v2 schema, atomic amounts, EIP-712 domain, and Bazaar metadata ($0.003 USDC)
-- GET /api/v1/solana/wallet-intel ($0.005): Live Solana wallet intelligence: SOL balance, executable check, recent activity, and risk flags ($0.005 USDC)
-- GET /api/v1/solana/tx-audit ($0.005): Live Solana transaction decoder: confirmation status, fee, compute units, and SOL balance deltas ($0.005 USDC)
-- GET /api/v1/token/verdict ($0.005): Live Solana & EVM token liquidity, 24h volume, FDV, buy/sell pressure, and deterministic risk verdict ($0.005 USDC)
-- GET /api/v1/market/defi-pulse ($0.003): Live DeFi TVL rankings and market-share breakdown across chains via DeFiLlama ($0.003 USDC)
-- POST /api/v1/security/contract-preflight ($0.02): Static security preflight analyzer for Solidity and Solana/Anchor Rust smart-contract source code ($0.02 USDC)
+- GET /v1/balance ($0.05): Native + USDC/USDT balances for any wallet on ethereum, base, bnb, solana, tron, or bitcoin ($0.05 USDC on Solana/Base)
+- GET /v1/portfolio ($0.05): Auto-detect address format and return multi-chain wallet balances with live USD valuation ($0.05 USDC on Solana/Base)
+- GET /v1/tx ($0.05): Live EVM transaction status, method selector decode, gas fee, and ERC-20 transfer logs on ethereum, base, or bnb ($0.05 USDC)
+- GET /api/v1/solana/token-authority ($0.05): Solana SPL & Token-2022 mint/freeze authority, supply, extensions, and rug-risk flags ($0.05 USDC on Solana/Base)
+- GET /api/v1/solana/priority-fee ($0.05): Live Solana priority-fee percentiles (p25/p50/p75/p90) and low/medium/high compute unit fee recommendations ($0.05 USDC)
+- GET /api/v1/x402/preflight ($0.05): Pre-payment x402 endpoint compliance inspector: probes HTTPS URL for 402 header, v2 schema, atomic amounts, EIP-712 domain, and Bazaar metadata ($0.05 USDC)
+- GET /api/v1/solana/wallet-intel ($0.05): Live Solana wallet intelligence: SOL balance, executable check, recent activity, and risk flags ($0.05 USDC)
+- GET /api/v1/solana/tx-audit ($0.05): Live Solana transaction decoder: confirmation status, fee, compute units, and SOL balance deltas ($0.05 USDC)
+- GET /api/v1/token/verdict ($0.05): Live Solana & EVM token liquidity, 24h volume, FDV, buy/sell pressure, and deterministic risk verdict ($0.05 USDC)
+- GET /api/v1/market/defi-pulse ($0.05): Live DeFi TVL rankings and market-share breakdown across chains via DeFiLlama ($0.05 USDC)
+- POST /api/v1/security/contract-preflight ($0.05): Static security preflight analyzer for Solidity and Solana/Anchor Rust smart-contract source code ($0.05 USDC)
 - GET /api/v1/solana/deep-due-diligence ($0.05): Institutional Solana token due-diligence report: SPL/Token-2022 authority risk, DEX liquidity & market verdict, priority-fee conditions, and optional wallet intelligence in one call ($0.05 USDC)
 - POST /api/v1/security/pre-trade-audit ($0.10): Unified pre-trade execution safety & liquidity audit: contract preflight (on-chain bytecode/proxy or source scan, Solana mint authority), token liquidity verdict, chain DeFi TVL pulse, and Solana priority fees ($0.10 USDC)
+- GET /kits/buy/x402-seller-kit ($1.00): SwapRoute Kits - x402 Seller Kit: Working Node.js template for selling an HTTP resource or a file download with x402 v2, paid per request in USDC on Solana or Base. One-time download ($1.00 USDC).
+- GET /kits/buy/address-check-kit ($0.50): SwapRoute Kits - Address Check Kit: Offline command-line checker for receive-address format and checksums on Bitcoin, Litecoin, EVM chains (EIP-55), TRON, TON, Cosmos, Solana, Aptos/Sui and NEAR. One-time download ($0.50 USDC).
+- GET /address/check ($0.05): Address check in one request: which blockchain network(s) a crypto address belongs to, plus format and checksum verification (EIP-55, bech32/bech32m, base58check, TON CRC16) for Bitcoin, Litecoin, EVM chains, TRON, TON, Cosmos, Solana, Aptos, Sui and NEAR. Returns valid/invalid and the EIP-55 checksummed form ($0.05 USDC on Solana/Base).
+- GET /units/convert ($0.05): Token unit converter: convert a token amount to smallest units (wei, lamports) or back using the token decimals, with exact integer math ($0.05 USDC on Solana/Base)
+- GET /tx-status/check ($0.05): Is this transaction confirmed? One-call status for a transaction hash on ethereum, base, arbitrum, optimism, polygon, bnb, avalanche, solana, bitcoin or tron: confirmed, pending, failed, confirmations ($0.05 USDC on Solana/Base)
+- GET /swap-fee/compare ($0.05): Swap fee compare: the SwapRoute platform fee (0.25%) against one or more other swap fee percentages for a given amount, with the difference ($0.05 USDC on Solana/Base)
+- GET /account-type/check ($0.05): Account type check: is an EVM address a normal wallet, a smart contract, or an EIP-7702 delegated wallet, with code size and outgoing transaction count, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)
+- GET /allowance/check ($0.05): Token allowance check: how much of an ERC-20 token an owner has approved a spender (router, contract) to move, with unlimited-approval flag, token symbol and decimals, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)
+- GET /token-info/check ($0.05): Token info: name, symbol, decimals, total supply and one-token value in smallest units of an ERC-20 token contract, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)
+- GET /token-balance/check ($0.05): Token balance check: how much of an ERC-20 token a wallet holds, and whether it covers an amount you plan to pay or send, with the shortfall, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)

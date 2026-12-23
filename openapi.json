@@ -1,1 +1,1998 @@
-{"openapi":"3.1.0","info":{"title":"Chain Intel x402 API","version":"1.3.0","description":"Keyless pay-per-call multi-chain intelligence, Solana token authority, priority-fee oracle, x402 preflight inspector, DeFi TVL pulse, and smart-contract security API accepting x402 v2 USDC on Solana & Base."},"servers":[{"url":"https://chain-intel-x402.netlify.app"}],"security":[{"x402Payment":[]}],"components":{"securitySchemes":{"x402Payment":{"type":"apiKey","in":"header","name":"PAYMENT-SIGNATURE","description":"x402 v2 payment payload (Base64 JSON). Unpaid requests receive HTTP 402 with a PAYMENT-REQUIRED header describing accepted USDC payments on Solana Mainnet or Base Mainnet. Legacy clients may send X-PAYMENT instead."}}},"paths":{"/health":{"get":{"summary":"Service health check (free)","responses":{"200":{"description":"OK"}}}},"/.well-known/x402":{"get":{"summary":"x402 resource discovery list (free)","responses":{"200":{"description":"Resource list JSON"}}}},"/.well-known/x402.json":{"get":{"summary":"x402 v2 detailed discovery manifest (free)","responses":{"200":{"description":"Manifest JSON"}}}},"/v1/balance":{"get":{"summary":"Native + USDC/USDT balances for any wallet on ethereum, base, bnb, solana, tron, or bitcoin ($0.005 USDC on Solana/Base)","parameters":[{"name":"chain","in":"query","required":true,"description":"ethereum | base | bnb | solana | tron | bitcoin","schema":{"type":"string","enum":["ethereum","base","bnb","solana","tron","bitcoin"],"example":"base"},"example":"base"},{"name":"address","in":"query","required":true,"description":"Wallet address on the target chain","schema":{"type":"string","example":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},"example":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/v1/portfolio":{"get":{"summary":"Auto-detect address format and return multi-chain wallet balances with live USD valuation ($0.01 USDC on Solana/Base)","parameters":[{"name":"address","in":"query","required":true,"description":"EVM, Solana, Tron, or Bitcoin address (auto-detected)","schema":{"type":"string","example":"0xa22BbF67c85264e2606E133315858f9567DEfF8D"},"example":"0xa22BbF67c85264e2606E133315858f9567DEfF8D"},{"name":"chains","in":"query","required":false,"description":"Optional comma-separated list of chains to query","schema":{"type":"string"}}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.01"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/v1/tx":{"get":{"summary":"Live EVM transaction status, method selector decode, gas fee, and ERC-20 transfer logs on ethereum, base, or bnb ($0.005 USDC)","parameters":[{"name":"chain","in":"query","required":true,"description":"EVM chain name","schema":{"type":"string","enum":["ethereum","base","bnb"],"example":"base"},"example":"base"},{"name":"hash","in":"query","required":true,"description":"0x-prefixed 64-hex transaction hash","schema":{"type":"string","example":"0x0000000000000000000000000000000000000000000000000000000000000000"},"example":"0x0000000000000000000000000000000000000000000000000000000000000000"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/solana/token-authority":{"get":{"summary":"Solana SPL & Token-2022 mint/freeze authority, supply, extensions, and rug-risk flags ($0.005 USDC on Solana/Base)","parameters":[{"name":"mint","in":"query","required":true,"description":"Solana SPL or Token-2022 mint public key","schema":{"type":"string","example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},"example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/solana/priority-fee":{"get":{"summary":"Live Solana priority-fee percentiles (p25/p50/p75/p90) and low/medium/high compute unit fee recommendations ($0.002 USDC)","parameters":[{"name":"account","in":"query","required":false,"description":"Optional Solana account public key for local fee market","schema":{"type":"string","example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},"example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.002"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/x402/preflight":{"get":{"summary":"Pre-payment x402 endpoint compliance inspector: probes HTTPS URL for 402 header, v2 schema, atomic amounts, EIP-712 domain, and Bazaar metadata ($0.003 USDC)","parameters":[{"name":"url","in":"query","required":true,"description":"Public https:// URL to probe for x402 compliance","schema":{"type":"string","example":"https://example.com/api/resource"},"example":"https://example.com/api/resource"},{"name":"method","in":"query","required":false,"description":"Optional HTTP method (default GET)","schema":{"type":"string","enum":["GET","POST"]}}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.003"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/solana/wallet-intel":{"get":{"summary":"Live Solana wallet intelligence: SOL balance, executable check, recent activity, and risk flags ($0.005 USDC)","parameters":[{"name":"address","in":"query","required":true,"description":"Solana base58 wallet address","schema":{"type":"string","example":"27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR"},"example":"27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/solana/tx-audit":{"get":{"summary":"Live Solana transaction decoder: confirmation status, fee, compute units, and SOL balance deltas ($0.005 USDC)","parameters":[{"name":"signature","in":"query","required":true,"description":"Solana base58 transaction signature","schema":{"type":"string","example":"5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"},"example":"5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/token/verdict":{"get":{"summary":"Live Solana & EVM token liquidity, 24h volume, FDV, buy/sell pressure, and deterministic risk verdict ($0.005 USDC)","parameters":[{"name":"address","in":"query","required":true,"description":"Solana mint or EVM 0x token contract address","schema":{"type":"string","example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},"example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.005"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/market/defi-pulse":{"get":{"summary":"Live DeFi TVL rankings and market-share breakdown across chains via DeFiLlama ($0.003 USDC)","parameters":[{"name":"chain","in":"query","required":false,"description":"Optional chain name or symbol filter (e.g. Solana, Base, Ethereum)","schema":{"type":"string"}},{"name":"limit","in":"query","required":false,"description":"Optional max chains to return (1-50, default 15)","schema":{"type":"string","example":"10"},"example":"10"}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.003"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/security/contract-preflight":{"post":{"summary":"Static security preflight analyzer for Solidity and Solana/Anchor Rust smart-contract source code ($0.02 USDC)","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"code":{"type":"string","description":"Solidity or Rust/Anchor source code"},"language":{"type":"string","enum":["solidity","rust"],"description":"Optional language override"}},"required":["code"]},"example":{"code":"pragma solidity ^0.8.20; contract Vault { function pay(address payable t) external { t.call{value: 1}(\"\"); } }","language":"solidity"}}}},"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.02"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/solana/deep-due-diligence":{"get":{"summary":"Institutional Solana token due-diligence report: SPL/Token-2022 authority risk, DEX liquidity & market verdict, priority-fee conditions, and optional wallet intelligence in one call ($0.05 USDC)","parameters":[{"name":"mint","in":"query","required":true,"description":"Solana SPL / Token-2022 mint address (base58)","schema":{"type":"string","example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},"example":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"},{"name":"wallet","in":"query","required":false,"description":"Optional Solana wallet address to include wallet intelligence","schema":{"type":"string"}}],"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.05"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}},"/api/v1/security/pre-trade-audit":{"post":{"summary":"Unified pre-trade execution safety & liquidity audit: contract preflight (on-chain bytecode/proxy or source scan, Solana mint authority), token liquidity verdict, chain DeFi TVL pulse, and Solana priority fees ($0.10 USDC)","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"chain":{"type":"string","enum":["solana","ethereum","base","bnb","arbitrum","optimism","polygon"],"description":"Target chain (aliases: sol, eth, bsc, arb, op, matic)"},"address":{"type":"string","description":"Contract or token address on the target chain"},"mint":{"type":"string","description":"Optional token mint/contract to evaluate for liquidity (defaults to address)"},"action":{"type":"string","description":"Optional intended action, e.g. swap, buy, sell, provide-liquidity"},"code":{"type":"string","description":"Optional Solidity or Anchor/Rust source code for static preflight instead of on-chain inspection"},"language":{"type":"string","enum":["solidity","rust"],"description":"Optional language override for code"}},"required":["chain","address"]},"example":{"chain":"solana","address":"EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v","action":"swap"}}}},"security":[{"x402Payment":[]}],"x-payment-info":{"protocols":["x402"],"price":{"mode":"fixed","currency":"USD","amount":"0.10"}},"responses":{"200":{"description":"JSON intelligence response"},"400":{"description":"Invalid input parameters"},"402":{"description":"Payment Required — x402 v2 USDC on Solana Mainnet or Base Mainnet","headers":{"PAYMENT-REQUIRED":{"description":"Base64-encoded x402 v2 PaymentRequired JSON payload","schema":{"type":"string"}}},"content":{"application/json":{"schema":{"type":"object","properties":{"x402Version":{"type":"integer","example":2},"accepts":{"type":"array","items":{"type":"object"}}}}}}}}}}}}
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Chain Intel x402 API",
+        "version": "1.3.0",
+        "description": "Keyless pay-per-call multi-chain intelligence, Solana token authority, priority-fee oracle, x402 preflight inspector, DeFi TVL pulse, and smart-contract security API accepting x402 v2 USDC on Solana & Base."
+    },
+    "servers": [
+        {
+            "url": "https://chain-intel-x402.netlify.app"
+        }
+    ],
+    "security": [
+        {
+            "x402Payment": []
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "x402Payment": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "PAYMENT-SIGNATURE",
+                "description": "x402 v2 payment payload (Base64 JSON). Unpaid requests receive HTTP 402 with a PAYMENT-REQUIRED header describing accepted USDC payments on Solana Mainnet or Base Mainnet. Legacy clients may send X-PAYMENT instead."
+            }
+        }
+    },
+    "paths": {
+        "/health": {
+            "get": {
+                "summary": "Service health check (free)",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/.well-known/x402": {
+            "get": {
+                "summary": "x402 resource discovery list (free)",
+                "responses": {
+                    "200": {
+                        "description": "Resource list JSON"
+                    }
+                }
+            }
+        },
+        "/.well-known/x402.json": {
+            "get": {
+                "summary": "x402 v2 detailed discovery manifest (free)",
+                "responses": {
+                    "200": {
+                        "description": "Manifest JSON"
+                    }
+                }
+            }
+        },
+        "/v1/balance": {
+            "get": {
+                "summary": "Native + USDC/USDT balances for any wallet on ethereum, base, bnb, solana, tron, or bitcoin ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": true,
+                        "description": "ethereum | base | bnb | solana | tron | bitcoin",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "bnb",
+                                "solana",
+                                "tron",
+                                "bitcoin"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "Wallet address on the target chain",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        },
+                        "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/portfolio": {
+            "get": {
+                "summary": "Auto-detect address format and return multi-chain wallet balances with live USD valuation ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "EVM, Solana, Tron, or Bitcoin address (auto-detected)",
+                        "schema": {
+                            "type": "string",
+                            "example": "0xa22BbF67c85264e2606E133315858f9567DEfF8D"
+                        },
+                        "example": "0xa22BbF67c85264e2606E133315858f9567DEfF8D"
+                    },
+                    {
+                        "name": "chains",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional comma-separated list of chains to query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/tx": {
+            "get": {
+                "summary": "Live EVM transaction status, method selector decode, gas fee, and ERC-20 transfer logs on ethereum, base, or bnb ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": true,
+                        "description": "EVM chain name",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "bnb"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "hash",
+                        "in": "query",
+                        "required": true,
+                        "description": "0x-prefixed 64-hex transaction hash",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x0000000000000000000000000000000000000000000000000000000000000000"
+                        },
+                        "example": "0x0000000000000000000000000000000000000000000000000000000000000000"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/solana/token-authority": {
+            "get": {
+                "summary": "Solana SPL & Token-2022 mint/freeze authority, supply, extensions, and rug-risk flags ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "mint",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana SPL or Token-2022 mint public key",
+                        "schema": {
+                            "type": "string",
+                            "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                        },
+                        "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/solana/priority-fee": {
+            "get": {
+                "summary": "Live Solana priority-fee percentiles (p25/p50/p75/p90) and low/medium/high compute unit fee recommendations ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "account",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional Solana account public key for local fee market",
+                        "schema": {
+                            "type": "string",
+                            "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                        },
+                        "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/x402/preflight": {
+            "get": {
+                "summary": "Pre-payment x402 endpoint compliance inspector: probes HTTPS URL for 402 header, v2 schema, atomic amounts, EIP-712 domain, and Bazaar metadata ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "in": "query",
+                        "required": true,
+                        "description": "Public https:// URL to probe for x402 compliance",
+                        "schema": {
+                            "type": "string",
+                            "example": "https://example.com/api/resource"
+                        },
+                        "example": "https://example.com/api/resource"
+                    },
+                    {
+                        "name": "method",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional HTTP method (default GET)",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "GET",
+                                "POST"
+                            ]
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/solana/wallet-intel": {
+            "get": {
+                "summary": "Live Solana wallet intelligence: SOL balance, executable check, recent activity, and risk flags ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana base58 wallet address",
+                        "schema": {
+                            "type": "string",
+                            "example": "27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR"
+                        },
+                        "example": "27f9r4obVczWnFMiUxq34jMN5eve5CuNTWYhY7EyCQsR"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/solana/tx-audit": {
+            "get": {
+                "summary": "Live Solana transaction decoder: confirmation status, fee, compute units, and SOL balance deltas ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "signature",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana base58 transaction signature",
+                        "schema": {
+                            "type": "string",
+                            "example": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"
+                        },
+                        "example": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/token/verdict": {
+            "get": {
+                "summary": "Live Solana & EVM token liquidity, 24h volume, FDV, buy/sell pressure, and deterministic risk verdict ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana mint or EVM 0x token contract address",
+                        "schema": {
+                            "type": "string",
+                            "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                        },
+                        "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/market/defi-pulse": {
+            "get": {
+                "summary": "Live DeFi TVL rankings and market-share breakdown across chains via DeFiLlama ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional chain name or symbol filter (e.g. Solana, Base, Ethereum)",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional max chains to return (1-50, default 15)",
+                        "schema": {
+                            "type": "string",
+                            "example": "10"
+                        },
+                        "example": "10"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/security/contract-preflight": {
+            "post": {
+                "summary": "Static security preflight analyzer for Solidity and Solana/Anchor Rust smart-contract source code ($0.05 USDC)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "description": "Solidity or Rust/Anchor source code"
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "enum": [
+                                            "solidity",
+                                            "rust"
+                                        ],
+                                        "description": "Optional language override"
+                                    }
+                                },
+                                "required": [
+                                    "code"
+                                ]
+                            },
+                            "example": {
+                                "code": "pragma solidity ^0.8.20; contract Vault { function pay(address payable t) external { t.call{value: 1}(\"\"); } }",
+                                "language": "solidity"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/solana/deep-due-diligence": {
+            "get": {
+                "summary": "Institutional Solana token due-diligence report: SPL/Token-2022 authority risk, DEX liquidity & market verdict, priority-fee conditions, and optional wallet intelligence in one call ($0.05 USDC)",
+                "parameters": [
+                    {
+                        "name": "mint",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana SPL / Token-2022 mint address (base58)",
+                        "schema": {
+                            "type": "string",
+                            "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                        },
+                        "example": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+                    },
+                    {
+                        "name": "wallet",
+                        "in": "query",
+                        "required": false,
+                        "description": "Optional Solana wallet address to include wallet intelligence",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/security/pre-trade-audit": {
+            "post": {
+                "summary": "Unified pre-trade execution safety & liquidity audit: contract preflight (on-chain bytecode/proxy or source scan, Solana mint authority), token liquidity verdict, chain DeFi TVL pulse, and Solana priority fees ($0.10 USDC)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "chain": {
+                                        "type": "string",
+                                        "enum": [
+                                            "solana",
+                                            "ethereum",
+                                            "base",
+                                            "bnb",
+                                            "arbitrum",
+                                            "optimism",
+                                            "polygon"
+                                        ],
+                                        "description": "Target chain (aliases: sol, eth, bsc, arb, op, matic)"
+                                    },
+                                    "address": {
+                                        "type": "string",
+                                        "description": "Contract or token address on the target chain"
+                                    },
+                                    "mint": {
+                                        "type": "string",
+                                        "description": "Optional token mint/contract to evaluate for liquidity (defaults to address)"
+                                    },
+                                    "action": {
+                                        "type": "string",
+                                        "description": "Optional intended action, e.g. swap, buy, sell, provide-liquidity"
+                                    },
+                                    "code": {
+                                        "type": "string",
+                                        "description": "Optional Solidity or Anchor/Rust source code for static preflight instead of on-chain inspection"
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "enum": [
+                                            "solidity",
+                                            "rust"
+                                        ],
+                                        "description": "Optional language override for code"
+                                    }
+                                },
+                                "required": [
+                                    "chain",
+                                    "address"
+                                ]
+                            },
+                            "example": {
+                                "chain": "solana",
+                                "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                                "action": "swap"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.10"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/kits/buy/x402-seller-kit": {
+            "get": {
+                "summary": "SwapRoute Kits - x402 Seller Kit: Working Node.js template for selling an HTTP resource or a file download with x402 v2, paid per request in USDC on Solana or Base. One-time download ($1.00 USDC).",
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "1.00"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/kits/buy/address-check-kit": {
+            "get": {
+                "summary": "SwapRoute Kits - Address Check Kit: Offline command-line checker for receive-address format and checksums on Bitcoin, Litecoin, EVM chains (EIP-55), TRON, TON, Cosmos, Solana, Aptos/Sui and NEAR. One-time download ($0.50 USDC).",
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.50"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/address/check": {
+            "get": {
+                "summary": "Address check in one request: which blockchain network(s) a crypto address belongs to, plus format and checksum verification (EIP-55, bech32/bech32m, base58check, TON CRC16) for Bitcoin, Litecoin, EVM chains, TRON, TON, Cosmos, Solana, Aptos, Sui and NEAR. Returns valid/invalid and the EIP-55 checksummed form ($0.05 USDC on Solana/Base).",
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "Crypto address to check (any supported chain)",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+                        },
+                        "example": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/units/convert": {
+            "get": {
+                "summary": "Token unit converter: convert a token amount to smallest units (wei, lamports) or back using the token decimals, with exact integer math ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "in": "query",
+                        "required": true,
+                        "description": "amount",
+                        "schema": {
+                            "type": "string",
+                            "example": "1.5"
+                        },
+                        "example": "1.5"
+                    },
+                    {
+                        "name": "decimals",
+                        "in": "query",
+                        "required": true,
+                        "description": "Token decimals, 0-36",
+                        "schema": {
+                            "type": "string",
+                            "example": "6"
+                        },
+                        "example": "6"
+                    },
+                    {
+                        "name": "direction",
+                        "in": "query",
+                        "required": false,
+                        "description": "direction",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "to-units",
+                                "to-amount"
+                            ],
+                            "example": "to-units"
+                        },
+                        "example": "to-units"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/tx-status/check": {
+            "get": {
+                "summary": "Is this transaction confirmed? One-call status for a transaction hash on ethereum, base, arbitrum, optimism, polygon, bnb, avalanche, solana, bitcoin or tron: confirmed, pending, failed, confirmations ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": true,
+                        "description": "chain",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum",
+                                "optimism",
+                                "polygon",
+                                "bnb",
+                                "avalanche",
+                                "solana",
+                                "bitcoin",
+                                "tron"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "hash",
+                        "in": "query",
+                        "required": true,
+                        "description": "hash",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x..."
+                        },
+                        "example": "0x..."
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/swap-fee/compare": {
+            "get": {
+                "summary": "Swap fee compare: the SwapRoute platform fee (0.25%) against one or more other swap fee percentages for a given amount, with the difference ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "amount",
+                        "in": "query",
+                        "required": true,
+                        "description": "amount",
+                        "schema": {
+                            "type": "string",
+                            "example": "1000"
+                        },
+                        "example": "1000"
+                    },
+                    {
+                        "name": "other",
+                        "in": "query",
+                        "required": true,
+                        "description": "other",
+                        "schema": {
+                            "type": "string",
+                            "example": "0.3"
+                        },
+                        "example": "0.3"
+                    },
+                    {
+                        "name": "others",
+                        "in": "query",
+                        "required": false,
+                        "description": "others",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/account-type/check": {
+            "get": {
+                "summary": "Account type check: is an EVM address a normal wallet, a smart contract, or an EIP-7702 delegated wallet, with code size and outgoing transaction count, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": false,
+                        "description": "chain",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum",
+                                "optimism",
+                                "polygon",
+                                "bnb",
+                                "avalanche"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "EVM address, 0x followed by 40 hex characters",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        },
+                        "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/allowance/check": {
+            "get": {
+                "summary": "Token allowance check: how much of an ERC-20 token an owner has approved a spender (router, contract) to move, with unlimited-approval flag, token symbol and decimals, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": false,
+                        "description": "chain",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum",
+                                "optimism",
+                                "polygon",
+                                "bnb",
+                                "avalanche"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "description": "ERC-20 token contract",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        },
+                        "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                    },
+                    {
+                        "name": "owner",
+                        "in": "query",
+                        "required": true,
+                        "description": "Wallet that gave the approval",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x0000000000000000000000000000000000000001"
+                        },
+                        "example": "0x0000000000000000000000000000000000000001"
+                    },
+                    {
+                        "name": "spender",
+                        "in": "query",
+                        "required": true,
+                        "description": "Address approved to spend",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x0000000000000000000000000000000000000002"
+                        },
+                        "example": "0x0000000000000000000000000000000000000002"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/token-info/check": {
+            "get": {
+                "summary": "Token info: name, symbol, decimals, total supply and one-token value in smallest units of an ERC-20 token contract, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": false,
+                        "description": "chain",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum",
+                                "optimism",
+                                "polygon",
+                                "bnb",
+                                "avalanche"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "description": "ERC-20 token contract",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        },
+                        "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/token-balance/check": {
+            "get": {
+                "summary": "Token balance check: how much of an ERC-20 token a wallet holds, and whether it covers an amount you plan to pay or send, with the shortfall, on ethereum, base, arbitrum, optimism, polygon, bnb or avalanche ($0.05 USDC on Solana/Base)",
+                "parameters": [
+                    {
+                        "name": "chain",
+                        "in": "query",
+                        "required": false,
+                        "description": "chain",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "ethereum",
+                                "base",
+                                "arbitrum",
+                                "optimism",
+                                "polygon",
+                                "bnb",
+                                "avalanche"
+                            ],
+                            "example": "base"
+                        },
+                        "example": "base"
+                    },
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "description": "ERC-20 token contract",
+                        "schema": {
+                            "type": "string",
+                            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                        },
+                        "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "description": "wallet to check",
+                        "schema": {
+                            "type": "string",
+                            "example": "0xa22BbF67c85264e2606E133315858f9567DEfF8D"
+                        },
+                        "example": "0xa22BbF67c85264e2606E133315858f9567DEfF8D"
+                    },
+                    {
+                        "name": "amount",
+                        "in": "query",
+                        "required": false,
+                        "description": "optional amount to compare, in tokens",
+                        "schema": {
+                            "type": "string",
+                            "example": "1"
+                        },
+                        "example": "1"
+                    }
+                ],
+                "security": [
+                    {
+                        "x402Payment": []
+                    }
+                ],
+                "x-payment-info": {
+                    "protocols": [
+                        "x402"
+                    ],
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": "0.05"
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "JSON intelligence response"
+                    },
+                    "400": {
+                        "description": "Invalid input parameters"
+                    },
+                    "402": {
+                        "description": "Payment Required \u2014 x402 v2 USDC on Solana Mainnet or Base Mainnet",
+                        "headers": {
+                            "PAYMENT-REQUIRED": {
+                                "description": "Base64-encoded x402 v2 PaymentRequired JSON payload",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "x402Version": {
+                                            "type": "integer",
+                                            "example": 2
+                                        },
+                                        "accepts": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
