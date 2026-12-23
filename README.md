@@ -1,5 +1,7 @@
 # chain-intel-x402
 
+Part of the [SwapRoute](https://botshelfvampire.github.io/) family of non-custodial crypto tools.
+
 Live API: `https://chain-intel-x402.netlify.app` (13 paid endpoints, `$0.002`–`$0.10` per call)
 
 Keyless pay-per-call multi-chain on-chain intelligence, token risk verdict, DeFi TVL pulse, EVM/Solana transaction decoding, and smart-contract security preflight API implementing **x402 V2** with Bazaar discovery.
