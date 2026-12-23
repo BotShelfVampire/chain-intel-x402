@@ -1,0 +1,24 @@
+# Chain Intel x402 API
+
+> Pay-per-call multi-chain on-chain intelligence, Solana SPL authority, priority-fee oracle, x402 preflight inspector, DeFi TVL pulse, and smart-contract security API.
+> Protocol: x402 v2 | Networks: Solana Mainnet & Base Mainnet | Asset: USDC | No API keys required.
+
+## Discovery
+- OpenAPI: https://chain-intel-x402.netlify.app/openapi.json
+- x402 Resources: https://chain-intel-x402.netlify.app/.well-known/x402
+- x402 Manifest: https://chain-intel-x402.netlify.app/.well-known/x402.json
+
+## Paid Endpoints
+- GET /v1/balance ($0.005): Native + USDC/USDT balances for any wallet on ethereum, base, bnb, solana, tron, or bitcoin ($0.005 USDC on Solana/Base)
+- GET /v1/portfolio ($0.01): Auto-detect address format and return multi-chain wallet balances with live USD valuation ($0.01 USDC on Solana/Base)
+- GET /v1/tx ($0.005): Live EVM transaction status, method selector decode, gas fee, and ERC-20 transfer logs on ethereum, base, or bnb ($0.005 USDC)
+- GET /api/v1/solana/token-authority ($0.005): Solana SPL & Token-2022 mint/freeze authority, supply, extensions, and rug-risk flags ($0.005 USDC on Solana/Base)
+- GET /api/v1/solana/priority-fee ($0.002): Live Solana priority-fee percentiles (p25/p50/p75/p90) and low/medium/high compute unit fee recommendations ($0.002 USDC)
+- GET /api/v1/x402/preflight ($0.003): Pre-payment x402 endpoint compliance inspector: probes HTTPS URL for 402 header, v2 schema, atomic amounts, EIP-712 domain, and Bazaar metadata ($0.003 USDC)
+- GET /api/v1/solana/wallet-intel ($0.005): Live Solana wallet intelligence: SOL balance, executable check, recent activity, and risk flags ($0.005 USDC)
+- GET /api/v1/solana/tx-audit ($0.005): Live Solana transaction decoder: confirmation status, fee, compute units, and SOL balance deltas ($0.005 USDC)
+- GET /api/v1/token/verdict ($0.005): Live Solana & EVM token liquidity, 24h volume, FDV, buy/sell pressure, and deterministic risk verdict ($0.005 USDC)
+- GET /api/v1/market/defi-pulse ($0.003): Live DeFi TVL rankings and market-share breakdown across chains via DeFiLlama ($0.003 USDC)
+- POST /api/v1/security/contract-preflight ($0.02): Static security preflight analyzer for Solidity and Solana/Anchor Rust smart-contract source code ($0.02 USDC)
+- GET /api/v1/solana/deep-due-diligence ($0.05): Institutional Solana token due-diligence report: SPL/Token-2022 authority risk, DEX liquidity & market verdict, priority-fee conditions, and optional wallet intelligence in one call ($0.05 USDC)
+- POST /api/v1/security/pre-trade-audit ($0.10): Unified pre-trade execution safety & liquidity audit: contract preflight (on-chain bytecode/proxy or source scan, Solana mint authority), token liquidity verdict, chain DeFi TVL pulse, and Solana priority fees ($0.10 USDC)
