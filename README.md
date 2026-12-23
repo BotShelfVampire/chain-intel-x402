@@ -101,6 +101,13 @@ console.log(await res.json());
 - Pricing: https://chain-intel-x402.netlify.app/pricing
 - Terms: https://chain-intel-x402.netlify.app/terms
 
+
+Optional support: [donate](https://botshelfvampire.github.io/donate/) (receive-only addresses on 10 networks). To put the SwapRoute swap on a site, app or Telegram mini app, see the [embed guide](https://botshelfvampire.github.io/embed-guide/).
+
 ## License
 
 MIT
+
+## Paid downloads
+
+[SwapRoute Kits](https://chain-intel-x402.netlify.app/kits) sells one-time developer downloads, paid per download in USDC over x402: the x402 Seller Kit ($1.00) and the Address Check Kit ($0.50).
